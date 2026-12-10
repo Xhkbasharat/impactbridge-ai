@@ -5,13 +5,18 @@ export type CommunityRequest = {
   description: string
   category: string
   location: string
-  skillsNeeded?: string | null
+  skillsNeeded: string
   contactName: string
   status: string
-  createdAt?: string
+  createdAt: string
 }
 
-export type NewRequest = Omit<
-  CommunityRequest,
-  'id' | 'createdAt'
->
+export type RequestStatus = 'Open' | 'In progress' | 'Completed'
+
+export type RequestCategory =
+  | 'Education'
+  | 'Basic needs'
+  | 'Digital inclusion'
+  | 'Environment'
+  | 'Healthcare'
+  | 'Community support'
