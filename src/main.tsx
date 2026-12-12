@@ -1,14 +1,26 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { Amplify } from 'aws-amplify'
-import outputs from '../amplify_outputs.json'
 import App from './App'
 import './styles.css'
 
-Amplify.configure(outputs)
+async function startApp() {
+  try {
+    const response = await fetch('/amplify_outputs.json')
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+    if (response.ok) {
+      const outputs = await response.json()
+      Amplify.configure(outputs)
+    }
+  } catch (error) {
+    console.info('Amplify backend configuration is not available yet.')
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  )
+}
+
+startApp()
